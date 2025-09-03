@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Futuristic 3D Timer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top left, #1a0033, #0d001a);
+    font-family: 'Orbitron', sans-serif;
+    color: #fff;
+  }
+
+  .timer-display {
+    font-size: 6em;
+    text-shadow:
+      0 0 10px #ffcc00,
+      0 0 20px #00ff99,
+      0 0 30px #9900ff,
+      0 0 40px #ffcc00;
+    margin-bottom: 20px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .controls input {
+    width: 80px;
+    padding: 10px;
+    font-size: 1.2em;
+    border: 2px solid #00ff99;
+    border-radius: 8px;
+    background: #1a0033;
+    color: #fff;
+    text-align: center;
+  }
+
+  .controls button {
+    padding: 10px 20px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(45deg, #9900ff, #00ff99, #ffcc00);
+    color: #000;
+    font-weight: bold;
+    text-shadow: 0 0 5px #fff;
+  }
+
+  .controls button:hover {
+    filter: brightness(1.2);
+  }
+</style>
+</head>
+<body>
+
+<div class="timer-display" id="timer">00:00:00</div>
+
+<div class="controls">
+  <input type="number" id="hours" placeholder="HH" min="0">
+  <input type="number" id="minutes" placeholder="MM" min="0" max="59">
+  <input type="number" id="seconds" placeholder="SS" min="0" max="59">
+  <button id="startBtn">Start</button>
+</div>
+
+<script>
+  let countdown;
+  const timerEl = document.getElementById('timer');
+  const startBtn = document.getElementById('startBtn');
+
+  function updateTimerDisplay(seconds) {
+    let hrs = Math.floor(seconds / 3600);
+    let mins = Math.floor((seconds % 3600) / 60);
+    let secs = seconds % 60;
+
+    timerEl.textContent = 
+      String(hrs).padStart(2,'0') + ":" +
+      String(mins).padStart(2,'0') + ":" +
+      String(secs).padStart(2,'0');
+  }
+
+  function startCountdown() {
+    let h = parseInt(document.getElementById('hours').value) || 0;
+    let m = parseInt(document.getElementById('minutes').value) || 0;
+    let s = parseInt(document.getElementById('seconds').value) || 0;
+
+    let totalSeconds = h * 3600 + m * 60 + s;
+
+    if (totalSeconds <= 0) return;
+
+    clearInterval(countdown);
+    updateTimerDisplay(totalSeconds);
+
+    countdown = setInterval(() => {
+      totalSeconds--;
+      updateTimerDisplay(totalSeconds);
+
+      if (totalSeconds <= 0) {
+        clearInterval(countdown);
+        timerEl.textContent = "TIME'S UP!";
+      }
+    }, 1000);
+  }
+
+  startBtn.addEventListener('click', startCountdown);
+</script>
+
+</body>
+</html>
